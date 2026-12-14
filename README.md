@@ -32,7 +32,7 @@ HotRing.
 ## Links
 
 * Product: https://uservox.ai/hotring
-* Setup: https://uservox.ai/hotring/install
+* Setup: https://uservox.ai/hotring
 * Privacy: https://uservox.ai/privacy
 * Terms: https://uservox.ai/terms
 
