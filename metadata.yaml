@@ -1,5 +1,5 @@
 homepage: https://uservox.ai/hotring
 documentation: https://uservox.ai/hotring
 versions:
-  - sha: 8afd92bd572e70167f0c4a0b80e5a0ffaf1d9a7c64d6905961e607ad5fc6012c
+  - sha: 0a7bceb76f791535352ca57408a3248740f4aebd4d3d44433bc350ba4c24f88c
     changeNotes: HotRing Lead Capture tag template.
