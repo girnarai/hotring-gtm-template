@@ -33,9 +33,9 @@ ___TEMPLATE_PARAMETERS___
       {
         "type": "REGEX",
         "args": [
-          "^pk_[A-Za-z0-9]{8,64}$"
+          "^pk_[A-Za-z0-9_-]{16,64}$"
         ],
-        "errorMessage": "A HotRing site key starts with pk_ and contains only letters and digits."
+        "errorMessage": "Paste the full HotRing site key. It starts with pk_ and can contain letters, digits, - and _."
       }
     ]
   },
@@ -141,10 +141,10 @@ scenarios:
 - name: Loads the snippet with the site key
   code: |-
     const mockData = {
-      siteKey: 'pk_abcdefgh12'
+      siteKey: 'pk_AAECAwQFBgcICQoLDA0ODw'
     };
     mock('injectScript', (url, onSuccess, onFailure, cacheToken) => {
-      assertThat(url).isEqualTo('https://hotring.uservox.ai/s.js?site=pk_abcdefgh12');
+      assertThat(url).isEqualTo('https://hotring.uservox.ai/s.js?site=pk_AAECAwQFBgcICQoLDA0ODw');
       assertThat(cacheToken).isEqualTo('hotring_sdk');
       onSuccess();
     });
@@ -154,12 +154,12 @@ scenarios:
 - name: Passes the optional settings through
   code: |-
     const mockData = {
-      siteKey: 'pk_abcdefgh12',
+      siteKey: 'pk_AAECAwQFBgcICQoLDA0ODw',
       apiBase: 'https://apihotring.example.test',
       formSelector: '.my-form'
     };
     mock('injectScript', (url, onSuccess) => {
-      assertThat(url).isEqualTo('https://hotring.uservox.ai/s.js?site=pk_abcdefgh12&api=https%3A%2F%2Fapihotring.example.test&selector=.my-form');
+      assertThat(url).isEqualTo('https://hotring.uservox.ai/s.js?site=pk_AAECAwQFBgcICQoLDA0ODw&api=https%3A%2F%2Fapihotring.example.test&selector=.my-form');
       onSuccess();
     });
     runCode(mockData);
@@ -167,7 +167,7 @@ scenarios:
 - name: Reports failure when the script cannot load
   code: |-
     const mockData = {
-      siteKey: 'pk_abcdefgh12'
+      siteKey: 'pk_AAECAwQFBgcICQoLDA0ODw'
     };
     mock('injectScript', (url, onSuccess, onFailure) => {
       onFailure();
